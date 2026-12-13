@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wristday — Luxury Watch Rentals, 2 to 29 Days</title>
+<meta name="description" content="Rent a luxury watch for an event, trip or interview. 2 to 29 days, no membership, refundable security deposit.">
+<style>
+  :root {
+    --bg: #0c0b09;
+    --panel: #15130f;
+    --panel-2: #1c1914;
+    --line: #2a251d;
+    --text: #efe9dd;
+    --muted: #a39a89;
+    --gold: #c9a45c;
+    --gold-2: #e5c789;
+    --ok: #7fbf8e;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold-2); text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(12, 11, 9, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: .04em; }
+  .brand svg { width: 28px; height: 28px; }
+  .nav-links { display: flex; gap: 26px; font-size: 14px; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    background: var(--gold); color: #1a140a; font-weight: 600; font-size: 15px;
+    border: 0; cursor: pointer; transition: background .15s;
+  }
+  .btn:hover { background: var(--gold-2); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--gold); }
+  .btn.sm { padding: 8px 16px; font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
+  h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.05; font-weight: 500; margin-bottom: 22px; }
+  h1 em { color: var(--gold-2); font-style: italic; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 540px; margin-bottom: 30px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+  .hero-facts { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-facts div { font-size: 13px; color: var(--muted); }
+  .hero-facts strong { display: block; font-size: 22px; color: var(--text); font-weight: 600; }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art svg { width: 100%; max-width: 380px; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 500; margin-bottom: 14px; line-height: 1.15; }
+  .section-lead { color: var(--muted); max-width: 640px; margin-bottom: 44px; font-size: 17px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .step .n { font-size: 13px; color: var(--gold); font-weight: 700; letter-spacing: .1em; margin-bottom: 12px; }
+  .step h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--muted); }
+
+  /* Collection */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; }
+  .chip.active, .chip:hover { color: var(--text); border-color: var(--gold); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .card-art { background: radial-gradient(circle at 50% 40%, #2a241a, #12100c 70%); display: flex; justify-content: center; padding: 26px 0 18px; }
+  .card-art svg { width: 140px; height: 140px; }
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card-brand { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .card-model { font-size: 18px; font-weight: 600; }
+  .card-ref { font-size: 13px; color: var(--muted); }
+  .card-price { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .card-price .day { font-size: 22px; font-weight: 600; }
+  .card-price .day span { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .card-price .dep { font-size: 13px; color: var(--muted); text-align: right; }
+  .card .btn { margin-top: 14px; text-align: center; }
+
+  /* Calculator */
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+  select, input[type=text], input[type=email], input[type=tel], input[type=date], textarea {
+    width: 100%; padding: 12px 14px; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); font-size: 15px; font-family: inherit; margin-bottom: 20px;
+  }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  input[type=range] { width: 100%; accent-color: var(--gold); margin: 6px 0 4px; }
+  .range-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  .days-out { font-size: 30px; font-weight: 600; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text); margin-bottom: 8px; cursor: pointer; }
+  .check input { margin-top: 4px; accent-color: var(--gold); }
+  .check small { display: block; color: var(--muted); }
+  .line-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .line-item span:first-child { color: var(--muted); }
+  .line-item.total { border-bottom: 0; font-size: 20px; font-weight: 600; padding-top: 16px; }
+  .line-item.total span:first-child { color: var(--text); }
+  .deposit-box { margin-top: 18px; padding: 16px; border-radius: 10px; background: rgba(201,164,92,.08); border: 1px solid rgba(201,164,92,.3); font-size: 14px; }
+  .deposit-box strong { color: var(--gold-2); font-size: 18px; display: block; margin-bottom: 4px; }
+  .compare-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  /* Deposit tiers */
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tier { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .tier.featured { border-color: var(--gold); }
+  .tier h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .tier .pct { font-size: 40px; font-weight: 600; color: var(--gold-2); line-height: 1.1; margin: 10px 0 2px; }
+  .tier .pct-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .tier ul { list-style: none; font-size: 14px; color: var(--muted); }
+  .tier li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tier li::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); opacity: .7; }
+
+  /* Comparison table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+  th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--panel); }
+  th.us, td.us { background: rgba(201,164,92,.07); color: var(--text); }
+  th.us { color: var(--gold-2); }
+  tr:last-child td { border-bottom: 0; }
+  td { color: var(--muted); }
+  td:first-child { color: var(--text); font-weight: 500; }
+
+  /* Occasions */
+  .occasions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .occ { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .occ .tag { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .occ p { font-size: 14px; color: var(--muted); }
+  .occ strong { display: block; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; font-size: 17px; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--gold); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  details p { color: var(--muted); margin-top: 12px; max-width: 760px; }
+
+  /* Booking */
+  .book { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-msg { margin-top: 14px; font-size: 14px; color: var(--ok); display: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 60px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  footer p { max-width: 640px; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .calc, .book { grid-template-columns: 1fr; }
+    .hero-art { order: -1; }
+    .hero-art svg { max-width: 240px; }
+    .steps, .tiers { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .occasions { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .steps, .tiers, .grid, .occasions, .form-row { grid-template-columns: 1fr; }
+    .hero { padding: 56px 0 48px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" stroke="#c9a45c" stroke-width="2"/>
+        <path d="M16 8v8l5 3" stroke="#e5c789" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="serif" style="font-size:19px">Wristday</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#collection">Collection</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#deposit">Deposits</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn sm" href="#book">Reserve</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Luxury watch rental · No membership</div>
+      <h1 class="serif">Wear the watch.<br><em>Skip the commitment.</em></h1>
+      <p class="lead">Rent an authenticated luxury watch for the wedding, the trip, the interview or the closing dinner, from 2 to 29 days. You pay only for the days you wear it. Your security deposit comes back when the watch does.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#collection">Browse the collection</a>
+        <a class="btn ghost" href="#pricing">Price a rental</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>2–29 days</strong>per rental</div>
+        <div><strong>$0</strong>membership fee</div>
+        <div><strong>Refundable</strong>security deposit</div>
+        <div><strong>Insured</strong>shipping both ways</div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 class="serif">Four steps, start to return</h2>
+    <p class="section-lead">Built for the moments that matter, not a monthly subscription you forget to cancel.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Pick a watch and dates</h3><p>Choose any piece and any window from 2 to 29 days. Book up to 90 days ahead for weddings and events.</p></div>
+      <div class="step"><div class="n">02</div><h3>Verify once</h3><p>Photo ID, a selfie match and a card in your name. Takes about five minutes and unlocks lower deposits as you rent more.</p></div>
+      <div class="step"><div class="n">03</div><h3>Receive and wear</h3><p>Ships insured and signature-required the day before your rental starts. Arrives serviced, sized and in a travel case.</p></div>
+      <div class="step"><div class="n">04</div><h3>Return, get your deposit back</h3><p>Use the prepaid insured label. We inspect within 48 hours of delivery and release your deposit in full.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="collection">
+  <div class="wrap">
+    <div class="eyebrow">The collection</div>
+    <h2 class="serif">Pieces people notice</h2>
+    <p class="section-lead">Every watch is authenticated, serviced and pressure-tested between rentals. Daily rates drop the longer you keep it.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow">Price a rental</div>
+    <h2 class="serif">See exactly what you'll pay</h2>
+    <p class="section-lead">Pick a watch and slide to your rental length. Days 1–3 are full rate, then the daily rate steps down: 20% off days 4–7, 40% off days 8–14 and 55% off days 15–29.</p>
+    <div class="calc">
+      <div class="panel">
+        <label for="calcWatch">Watch</label>
+        <select id="calcWatch"></select>
+
+        <label for="calcDays">Rental length</label>
+        <div class="days-out"><span id="daysOut">7</span> days</div>
+        <input type="range" id="calcDays" min="2" max="29" value="7">
+        <div class="range-row"><span>2 days</span><span>29 days</span></div>
+
+        <label>Your deposit tier</label>
+        <select id="calcTier">
+          <option value="0">First rental: 30% deposit</option>
+          <option value="1">Returning (2+ rentals): 20% deposit</option>
+          <option value="2">Trusted (5+ rentals): 10% deposit</option>
+        </select>
+
+        <label class="check"><input type="checkbox" id="calcCare" checked>
+          <span>Add Worry-Free Care<small>Covers scratches, scuffs and minor wear so they never come out of your deposit.</small></span>
+        </label>
+      </div>
+      <div class="panel">
+        <div class="line-item"><span>Rental (<span id="sumDays">7</span> days)</span><span id="sumRental">$0</span></div>
+        <div class="line-item"><span>Effective daily rate</span><span id="sumDaily">$0</span></div>
+        <div class="line-item" id="careRow"><span>Worry-Free Care</span><span id="sumCare">$0</span></div>
+        <div class="line-item"><span>Insured shipping, both ways</span><span id="sumShip">$0</span></div>
+        <div class="line-item total"><span>You pay</span><span id="sumTotal">$0</span></div>
+        <div class="deposit-box">
+          <strong id="sumDeposit">$0 refundable deposit</strong>
+          <span id="sumDepositHow">Held on your card, released within 48 hours of the watch arriving back.</span>
+        </div>
+        <p class="compare-note" id="compareNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deposit">
+  <div class="wrap">
+    <div class="eyebrow">Security deposits</div>
+    <h2 class="serif">A deposit instead of a membership</h2>
+    <p class="section-lead">Membership clubs charge thousands a year whether you wear a watch or not. We take a refundable deposit sized to the watch's value, and it shrinks as you build a history with us.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>First rental</h3>
+        <div class="pct">30%</div>
+        <div class="pct-sub">of the watch's market value</div>
+        <ul>
+          <li>ID, selfie and card verification</li>
+          <li>Rentals up to 14 days</li>
+          <li>Watches valued up to $25,000</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <h3>Returning</h3>
+        <div class="pct">20%</div>
+        <div class="pct-sub">after 2 on-time returns</div>
+        <ul>
+          <li>Full 2–29 day windows</li>
+          <li>Watches valued up to $60,000</li>
+          <li>Priority on event dates</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3>Trusted</h3>
+        <div class="pct">10%</div>
+        <div class="pct-sub">after 5 on-time returns</div>
+        <ul>
+          <li>Entire collection unlocked</li>
+          <li>Back-to-back rentals, no gap</li>
+          <li>Early access to new pieces</li>
+        </ul>
+      </div>
+    </div>
+    <p class="compare-note" style="margin-top:22px">How it's held: for rentals of 6 days or fewer, the deposit is a pre-authorization hold on your card and is never actually charged. For longer rentals, card holds expire before the watch comes back, so the deposit is charged at shipment and refunded in full after inspection. Deposits are only used for damage beyond normal wear, missing parts, or late fees, and every deduction comes with photos and a repair quote.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="eyebrow">Why rent short</div>
+    <h2 class="serif">Built for a week, not a year</h2>
+    <p class="section-lead">Membership clubs lock you into months at a time. Rental shops often ask you to put the watch's full value on hold. If you need a watch for one weekend, you should pay for one weekend.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th class="us">Wristday</th><th>Membership clubs</th><th>Typical rental shops</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rental length</td><td class="us">Any 2 to 29 days</td><td>90-day cycles</td><td>Fixed weekend, 1-week or 2-week blocks</td></tr>
+          <tr><td>Upfront cost</td><td class="us">Rental fee + refundable deposit</td><td>One-time fee of thousands, plus $150–$1,500/month</td><td>Rental fee + deposit</td></tr>
+          <tr><td>Security deposit</td><td class="us">30%, dropping to 10% of value</td><td>None, but the joining fee is gone</td><td>Often up to 100% of the watch's value</td></tr>
+          <tr><td>Pay when you're not wearing one</td><td class="us">Never</td><td>Every month</td><td>Never</td></tr>
+          <tr><td>Rental fee credits toward purchase</td><td class="us">Yes, within 30 days of return</td><td>Rarely</td><td>Rarely</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="occasions">
+  <div class="wrap">
+    <div class="eyebrow">Made for the moment</div>
+    <h2 class="serif">What people rent for</h2>
+    <p class="section-lead">The typical rental is a long weekend. The typical renter wants to try the watch before spending five figures on one.</p>
+    <div class="occasions">
+      <div class="occ"><div class="tag">3–4 days</div><strong>Weddings</strong><p>Groom, groomsmen, or the guest who wants the photos to hold up.</p></div>
+      <div class="occ"><div class="tag">2–3 days</div><strong>Interviews &amp; pitches</strong><p>Show up as the version of you that's already closed the deal.</p></div>
+      <div class="occ"><div class="tag">7–14 days</div><strong>Travel</strong><p>A GMT for the trip, without risking your own on the road.</p></div>
+      <div class="occ"><div class="tag">2–7 days</div><strong>Galas &amp; events</strong><p>Black tie, award nights, milestone birthdays.</p></div>
+      <div class="occ"><div class="tag">14–29 days</div><strong>Try before you buy</strong><p>Live with it for weeks before committing. Rental fees credit toward purchase.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Questions</div>
+    <h2 class="serif">Frequently asked</h2>
+    <details><summary>Why is the limit 29 days?</summary><p>We're built for short rentals: events, trips and try-before-you-buy. Keeping every rental under 30 days keeps the collection in rotation so the piece you want is available on your date. Need more time? Book a second rental back-to-back once your first one is returned on time.</p></details>
+    <details><summary>When do I get my deposit back?</summary><p>We inspect every watch within 48 hours of it arriving back. If it's in the condition it left in, a card hold is released immediately, and a charged deposit is refunded the same day. Your bank may take 3–10 business days to show it.</p></details>
+    <details><summary>What if the watch gets scratched?</summary><p>Normal light wear from careful use is expected and never charged. With Worry-Free Care, scratches, scuffs and minor cosmetic damage are fully covered. Without it, we only deduct the documented cost of a polish or repair, with photos and the repair quote.</p></details>
+    <details><summary>What if it's lost or stolen?</summary><p>Report it right away and file a police report. Every rental includes theft and loss coverage after the deposit, as long as you followed the care terms (for example, not leaving it unattended in a car). Your deposit is the maximum you're responsible for in a covered loss.</p></details>
+    <details><summary>Is every watch authentic?</summary><p>Yes. Every piece is sourced with papers where available, inspected by a certified watchmaker, and logged by serial number. Each one is serviced, timed and pressure-tested between rentals.</p></details>
+    <details><summary>Who can rent?</summary><p>You need to be 21 or older with a valid government photo ID, a credit card in your own name, and a delivery address that matches your billing address or a verified business address. Shipping is currently within the continental United States.</p></details>
+    <details><summary>Can I buy the watch I rented?</summary><p>Many pieces are available to purchase. If you buy within 30 days of returning it, 100% of your rental fee is credited toward the price.</p></details>
+    <details><summary>What happens if I return it late?</summary><p>Late days are billed at the watch's full daily rate plus a $50 per day late fee, and pause your progress toward lower deposit tiers. Just tell us before your end date and we'll extend you at the normal step-down rate if the watch isn't booked.</p></details>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book">
+    <div>
+      <div class="eyebrow">Reserve</div>
+      <h2 class="serif">Hold your dates</h2>
+      <p class="section-lead">Send a request and we'll confirm availability, verify your ID, and send a secure checkout link. Nothing is charged until you confirm.</p>
+      <div class="deposit-box" id="bookSummary"><strong>Your estimate</strong><span>Pick a watch in the calculator above to see it here.</span></div>
+    </div>
+    <form class="panel" id="bookForm">
+      <div class="form-row">
+        <div><label for="fName">Full name</label><input type="text" id="fName" required></div>
+        <div><label for="fEmail">Email</label><input type="email" id="fEmail" required></div>
+      </div>
+      <div class="form-row">
+        <div><label for="fPhone">Phone</label><input type="tel" id="fPhone"></div>
+        <div><label for="fWatch">Watch</label><select id="fWatch"></select></div>
+      </div>
+      <div class="form-row">
+        <div><label for="fStart">Start date</label><input type="date" id="fStart" required></div>
+        <div><label for="fEnd">Return date</label><input type="date" id="fEnd" required></div>
+      </div>
+      <label for="fNote">What's the occasion? (optional)</label>
+      <textarea id="fNote" rows="3"></textarea>
+      <button class="btn" type="submit" style="width:100%">Request reservation</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="serif" style="font-size:18px;color:var(--text);margin-bottom:6px">Wristday</div>
+      <p>Luxury watch rentals, 2 to 29 days. Wristday is an independent rental service and is not affiliated with, sponsored or endorsed by any watch manufacturer. Brand and model names identify the watches available to rent and belong to their owners. Collection, prices and policies shown are illustrative while we prepare for launch.</p>
+    </div>
+    <div>© <span id="yr"></span> Wristday</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Configuration: edit inventory, pricing and policy here ---------- */
+const CONTACT_EMAIL = 'reservations@example.com'; // TODO: replace with the business inbox
+
+const WATCHES = [
+  { id: 'sub',   brand: 'Rolex',           model: 'Submariner Date',      ref: '126610LN · 41mm',    cat: 'Dive',   value: 14000, day: 89,  dial: '#0b0b0b', bezel: '#111', bezel2: null,      metal: '#d9d9d9' },
+  { id: 'gmt',   brand: 'Rolex',           model: 'GMT-Master II',        ref: '126710BLRO · 40mm',  cat: 'Travel', value: 22000, day: 139, dial: '#0b0b0b', bezel: '#1d3f8f', bezel2: '#b31b2b', metal: '#d9d9d9' },
+  { id: 'dj',    brand: 'Rolex',           model: 'Datejust 41',          ref: '126334 · 41mm',      cat: 'Dress',  value: 12500, day: 79,  dial: '#2c4a7a', bezel: '#e3e3e3', bezel2: null,      metal: '#d9d9d9' },
+  { id: 'ro',    brand: 'Audemars Piguet', model: 'Royal Oak',            ref: '15510ST · 41mm',     cat: 'Icon',   value: 48000, day: 299, dial: '#1f2d4d', bezel: '#cfcfcf', bezel2: null,      metal: '#cfcfcf', octo: true },
+  { id: 'aqua',  brand: 'Patek Philippe',  model: 'Aquanaut',             ref: '5167A · 40mm',       cat: 'Icon',   value: 58000, day: 359, dial: '#2b2b2b', bezel: '#cfcfcf', bezel2: null,      metal: '#cfcfcf', octo: true },
+  { id: 'speed', brand: 'Omega',           model: 'Speedmaster Moonwatch',ref: '310.30.42 · 42mm',   cat: 'Sport',  value: 6800,  day: 49,  dial: '#111', bezel: '#151515', bezel2: null,      metal: '#d2d2d2', chrono: true },
+  { id: 'santos',brand: 'Cartier',         model: 'Santos',               ref: 'Medium · 35mm',      cat: 'Dress',  value: 7500,  day: 55,  dial: '#f1ece2', bezel: '#d8d8d8', bezel2: null,      metal: '#d8d8d8', square: true },
+  { id: 'gs',    brand: 'Grand Seiko',     model: '"Snowflake"',          ref: 'SBGA211 · 41mm',     cat: 'Dress',  value: 5600,  day: 45,  dial: '#f4f4f2', bezel: '#d4d6d8', bezel2: null,      metal: '#d4d6d8' },
+  { id: 'bb58',  brand: 'Tudor',           model: 'Black Bay 58',         ref: 'M79030N · 39mm',     cat: 'Dive',   value: 3900,  day: 35,  dial: '#141414', bezel: '#151515', bezel2: null,      metal: '#d0d0d0' },
+];
+
+// Step-down: multiplier on the daily rate for each band of days.
+const BANDS = [ { upTo: 3, mult: 1 }, { upTo: 7, mult: .8 }, { upTo: 14, mult: .6 }, { upTo: 29, mult: .45 } ];
+const DEPOSIT_PCT = [0.30, 0.20, 0.10];
+const CARE_PER_DAY_PCT = 0.08;   // Worry-Free Care = 8% of the full daily rate, per day
+const CARE_MIN = 15;
+const SHIPPING = 45;             // insured, signature-required, both ways
+const HOLD_MAX_DAYS = 6;         // longer rentals: deposit captured then refunded
+const MIN_DAYS = 2, MAX_DAYS = 29;
+
+/* ---------- Pricing logic ---------- */
+function rentalPrice(w, days) {
+  let total = 0, prev = 0;
+  for (const b of BANDS) {
+    const n = Math.max(0, Math.min(days, b.upTo) - prev);
+    total += n * w.day * b.mult;
+    prev = b.upTo;
+  }
+  return Math.round(total);
+}
+function carePrice(w, days) { return Math.max(CARE_MIN, Math.round(w.day * CARE_PER_DAY_PCT * days)); }
+function deposit(w, tier) { return Math.round(w.value * DEPOSIT_PCT[tier] / 50) * 50; }
+const usd = n => '$' + n.toLocaleString('en-US');
+
+/* ---------- Watch illustration (generic, not a likeness of any product) ---------- */
+function watchSVG(w, size) {
+  const id = w.id + Math.random().toString(36).slice(2, 6);
+  const lightDial = ['#f1ece2', '#f4f4f2'].includes(w.dial);
+  const hand = lightDial ? '#1a1a1a' : '#f2f2f2';
+  const idx = lightDial ? '#333' : '#e8e8e8';
+  let ticks = '';
+  for (let i = 0; i < 12; i++) {
+    const a = i * 30 * Math.PI / 180, r1 = i % 3 === 0 ? 30 : 33, r2 = 38;
+    ticks += `<line x1="${60 + r1 * Math.sin(a)}" y1="${60 - r1 * Math.cos(a)}" x2="${60 + r2 * Math.sin(a)}" y2="${60 - r2 * Math.cos(a)}" stroke="${idx}" stroke-width="${i % 3 === 0 ? 3 : 1.8}" stroke-linecap="round"/>`;
+  }
+  let caseShape;
+  if (w.square) {
+    caseShape = `<rect x="14" y="14" width="92" height="92" rx="16" fill="url(#m${id})"/><rect x="22" y="22" width="76" height="76" rx="10" fill="${w.dial}"/>`;
+  } else if (w.octo) {
+    const pts = [...Array(8)].map((_, i) => { const a = (i * 45 + 22.5) * Math.PI / 180; return `${60 + 48 * Math.cos(a)},${60 + 48 * Math.sin(a)}`; }).join(' ');
+    caseShape = `<circle cx="60" cy="60" r="52" fill="url(#m${id})"/><polygon points="${pts}" fill="${w.bezel}" stroke="#9a9a9a" stroke-width="1"/>` +
+      [...Array(8)].map((_, i) => { const a = (i * 45) * Math.PI / 180; return `<circle cx="${60 + 44 * Math.cos(a)}" cy="${60 + 44 * Math.sin(a)}" r="2" fill="#8a8a8a"/>`; }).join('') +
+      `<circle cx="60" cy="60" r="40" fill="${w.dial}"/>`;
+  } else {
+    const bezel = w.bezel2
+      ? `<path d="M60 8 A52 52 0 0 1 60 112" stroke="${w.bezel}" stroke-width="10" fill="none" transform="rotate(90 60 60)"/><path d="M60 8 A52 52 0 0 0 60 112" stroke="${w.bezel2}" stroke-width="10" fill="none" transform="rotate(90 60 60)"/>`
+      : `<circle cx="60" cy="60" r="47" stroke="${w.bezel}" stroke-width="10" fill="none"/>`;
+    caseShape = `<circle cx="60" cy="60" r="54" fill="url(#m${id})"/>${bezel}<circle cx="60" cy="60" r="42" fill="${w.dial}"/>`;
+  }
+  const subdials = w.chrono ? `<circle cx="45" cy="60" r="8" fill="none" stroke="${idx}" stroke-width=".8" opacity=".6"/><circle cx="75" cy="60" r="8" fill="none" stroke="${idx}" stroke-width=".8" opacity=".6"/><circle cx="60" cy="76" r="8" fill="none" stroke="${idx}" stroke-width=".8" opacity=".6"/>` : '';
+  return `<svg viewBox="0 0 120 150" width="${size}" height="${size * 1.25}" aria-hidden="true">
+    <defs><linearGradient id="m${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${w.metal}"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient></defs>
+    <rect x="38" y="-4" width="44" height="22" rx="4" fill="url(#m${id})" opacity=".9"/>
+    <rect x="38" y="104" width="44" height="50" rx="4" fill="url(#m${id})" opacity=".9"/>
+    <g transform="translate(0,12) scale(1)">${caseShape}${subdials}${ticks}
+      <line x1="60" y1="60" x2="60" y2="35" stroke="${hand}" stroke-width="3.2" stroke-linecap="round" transform="rotate(-50 60 60)"/>
+      <line x1="60" y1="60" x2="60" y2="27" stroke="${hand}" stroke-width="2.2" stroke-linecap="round" transform="rotate(62 60 60)"/>
+      <line x1="60" y1="66" x2="60" y2="25" stroke="#c9a45c" stroke-width="1" transform="rotate(160 60 60)"/>
+      <circle cx="60" cy="60" r="2.5" fill="#c9a45c"/>
+      <rect x="112" y="56" width="5" height="8" rx="1.5" fill="url(#m${id})"/>
+    </g>
+  </svg>`;
+}
+
+/* ---------- Render ---------- */
+document.getElementById('heroArt').innerHTML = watchSVG(WATCHES[1], 300);
+
+const cats = ['All', ...new Set(WATCHES.map(w => w.cat))];
+let activeCat = 'All';
+function renderFilters() {
+  document.getElementById('filters').innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+}
+function renderGrid() {
+  document.getElementById('grid').innerHTML = WATCHES.filter(w => activeCat === 'All' || w.cat === activeCat).map(w => `
+    <div class="card">
+      <div class="card-art">${watchSVG(w, 112)}</div>
+      <div class="card-body">
+        <div class="card-brand">${w.brand}</div>
+        <div class="card-model">${w.model}</div>
+        <div class="card-ref">${w.ref} · ${w.cat}</div>
+        <div class="card-price">
+          <div class="day">${usd(w.day)}<span> /day</span></div>
+          <div class="dep">7 days: ${usd(rentalPrice(w, 7))}<br>Deposit from ${usd(deposit(w, 2))}</div>
+        </div>
+        <button class="btn ghost sm" data-pick="${w.id}">Price this watch</button>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('filters').addEventListener('click', e => {
+  if (e.target.dataset.cat) { activeCat = e.target.dataset.cat; renderFilters(); renderGrid(); }
+});
+document.getElementById('grid').addEventListener('click', e => {
+  const id = e.target.dataset.pick;
+  if (!id) return;
+  calcWatch.value = id; fWatch.value = id; updateCalc();
+  document.getElementById('pricing').scrollIntoView();
+});
+
+const calcWatch = document.getElementById('calcWatch');
+const fWatch = document.getElementById('fWatch');
+const opts = WATCHES.map(w => `<option value="${w.id}">${w.brand} ${w.model}: ${usd(w.day)}/day</option>`).join('');
+calcWatch.innerHTML = opts; fWatch.innerHTML = opts;
+calcWatch.value = 'sub'; fWatch.value = 'sub';
+
+function updateCalc() {
+  const w = WATCHES.find(x => x.id === calcWatch.value);
+  const days = +document.getElementById('calcDays').value;
+  const tier = +document.getElementById('calcTier').value;
+  const care = document.getElementById('calcCare').checked;
+  const rent = rentalPrice(w, days);
+  const careAmt = care ? carePrice(w, days) : 0;
+  const total = rent + careAmt + SHIPPING;
+  const dep = deposit(w, tier);
+  const set = (id, v) => document.getElementById(id).textContent = v;
+  set('daysOut', days); set('sumDays', days);
+  set('sumRental', usd(rent));
+  set('sumDaily', usd(Math.round(rent / days)) + '/day');
+  set('sumCare', usd(careAmt));
+  document.getElementById('careRow').style.display = care ? '' : 'none';
+  set('sumShip', usd(SHIPPING));
+  set('sumTotal', usd(total));
+  set('sumDeposit', usd(dep) + ' refundable deposit');
+  set('sumDepositHow', days <= HOLD_MAX_DAYS
+    ? 'Pre-authorization hold on your card. Never charged; released within 48 hours of the watch arriving back.'
+    : 'Charged when the watch ships and refunded in full within 48 hours of it arriving back, after inspection.');
+  const pctOfValue = (total / w.value * 100).toFixed(1);
+  const limit = [25000, 60000, Infinity][tier];
+  set('compareNote', w.value > limit
+    ? `Heads up: this piece unlocks at the ${w.value > 60000 ? 'Trusted' : 'Returning'} tier. Start with a watch under ${usd(limit)} to build your history.`
+    : `That's ${pctOfValue}% of the watch's ~${usd(w.value)} market value, with no membership and nothing owed after you return it.`);
+  document.getElementById('bookSummary').innerHTML =
+    `<strong>${w.brand} ${w.model}, ${days} days</strong>${usd(total)} total, plus a ${usd(dep)} refundable deposit.`;
+  fWatch.value = w.id;
+}
+['calcWatch', 'calcDays', 'calcTier', 'calcCare'].forEach(id =>
+  document.getElementById(id).addEventListener('input', updateCalc));
+
+/* ---------- Booking request ---------- */
+const today = new Date();
+const iso = d => d.toISOString().slice(0, 10);
+const fStart = document.getElementById('fStart'), fEnd = document.getElementById('fEnd');
+const startMin = new Date(today); startMin.setDate(startMin.getDate() + 2);
+fStart.min = iso(startMin);
+fStart.addEventListener('change', () => {
+  const s = new Date(fStart.value);
+  const min = new Date(s); min.setDate(min.getDate() + MIN_DAYS);
+  const max = new Date(s); max.setDate(max.getDate() + MAX_DAYS);
+  fEnd.min = iso(min); fEnd.max = iso(max);
+  if (!fEnd.value || fEnd.value < fEnd.min || fEnd.value > fEnd.max) fEnd.value = iso(min);
+});
+document.getElementById('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = document.getElementById('formMsg');
+  const days = Math.round((new Date(fEnd.value) - new Date(fStart.value)) / 864e5);
+  if (days < MIN_DAYS || days > MAX_DAYS) {
+    msg.style.color = '#e08a7a'; msg.style.display = 'block';
+    msg.textContent = `Rentals run ${MIN_DAYS} to ${MAX_DAYS} days. Your dates cover ${days}.`;
+    return;
+  }
+  const w = WATCHES.find(x => x.id === fWatch.value);
+  const body = [
+    `Name: ${document.getElementById('fName').value}`,
+    `Email: ${document.getElementById('fEmail').value}`,
+    `Phone: ${document.getElementById('fPhone').value}`,
+    `Watch: ${w.brand} ${w.model} (${w.ref})`,
+    `Dates: ${fStart.value} to ${fEnd.value} (${days} days)`,
+    `Estimated rental: ${usd(rentalPrice(w, days))} + ${usd(SHIPPING)} shipping`,
+    `Occasion: ${document.getElementById('fNote').value}`,
+  ].join('\n');
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Rental request: ' + w.brand + ' ' + w.model)}&body=${encodeURIComponent(body)}`;
+  msg.style.color = ''; msg.style.display = 'block';
+  msg.textContent = 'Your email app should open with the request filled in. Send it and we\'ll reply within one business day.';
+});
+
+document.getElementById('yr').textContent = today.getFullYear();
+renderFilters(); renderGrid(); updateCalc();
+</script>
+</body>
+</html>
